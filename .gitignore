@@ -23,3 +23,10 @@ node_modules/
 # Comparator scratch includes absolute temporary input links. Reports retain
 # its complete log, parity.json and parity.txt; scratch is regenerated each run.
 /reports/**/parity/
+
+# Phionyx local engineering artifacts
+/engineering-results/
+/.engineering-venv/
+__pycache__/
+.pytest_cache/
+*.pyc

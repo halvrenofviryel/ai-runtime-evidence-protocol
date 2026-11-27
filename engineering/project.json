@@ -1,0 +1,28 @@
+{
+  "schema": "phionyx.project-engineering.v1",
+  "project": "ai-runtime-evidence-protocol",
+  "scope": "Selected offline engineering checks; not full product/customer acceptance",
+  "checks": {
+    "offline": [
+      {
+        "name": "v02-python-node-parity",
+        "argv": [
+          "{python}",
+          "-B",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "tests/v02",
+          "-v"
+        ],
+        "timeout_seconds": 300
+      }
+    ]
+  },
+  "documentation": [
+    "docs/engineering/ENGINEERING.md"
+  ],
+  "customer_release_ready": false,
+  "setup": "See project developer guide and existing dependency manifests; no automatic model calls."
+}
