@@ -86,6 +86,15 @@ class TemporalCore(unittest.TestCase):
                 r = self.result([row])
                 self.assertTrue(r['binding_errors'])
                 self.assertEqual(r['stages']['effect']['status'], 'INDETERMINATE')
+                if mutation == 'signature':
+                    self.assertTrue(r['binding_errors'][0]['native_verification']['authenticated_failures'])
+
+    def test_malformed_native_artifact_is_visible_failure_not_crash(self):
+        row = self.f.delivery('malformed')
+        del row['artifact']['scope']
+        r = self.result([row])
+        self.assertTrue(r['binding_errors'])
+        self.assertEqual(r['stages']['effect']['status'], 'INDETERMINATE')
 
     def test_T10_source_bytes_and_interpretation_basis_are_checked(self):
         row = self.f.delivery('test')
