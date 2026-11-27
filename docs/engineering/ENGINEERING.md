@@ -1,11 +1,13 @@
 # AIREP engineering guide
 
-Active source: `/mnt/data/PHIONYX/repos/ai-runtime-evidence-protocol`. This is an
-independent copy of the November development source, preserving its existing
-modified CLI and four untracked explain/LangGraph paths. Those changes were
-already present; consolidation does not imply they were independently accepted.
+Active source: `/mnt/data/PHIONYX/repos/ai-runtime-evidence-protocol`. This
+independent checkout combines the preserved November development source and the
+established public upstream history through a normal merge. The pre-merge source
+remains on a local preservation branch. The earlier temporal fixture path remains
+supported alongside upstream captured-runtime source policies; retained test
+records distinguish old fixture replay from newly captured observations.
 The established public GitHub repository remains the canonical origin. Local
-changes are reviewed on a separate branch before merge; private integration
+changes are reviewed on a separate branch before publication; private integration
 state is excluded and existing release history is preserved.
 
 ## Architecture as implemented
