@@ -4,8 +4,9 @@ Active source: `/mnt/data/PHIONYX/repos/ai-runtime-evidence-protocol`. This is a
 independent copy of the November development source, preserving its existing
 modified CLI and four untracked explain/LangGraph paths. Those changes were
 already present; consolidation does not imply they were independently accepted.
-Existing upstream/public repositories remain references, not an authorization to
-publish private integration work or change their release history.
+The established public GitHub repository remains the canonical origin. Local
+changes are reviewed on a separate branch before merge; private integration
+state is excluded and existing release history is preserved.
 
 ## Architecture as implemented
 
