@@ -15,7 +15,7 @@ No record is converted between protocols or re-signed for another reader.
 
 | Case | AIREP native reconciliation | AIREP optional consumer | ProbityAI reader | Decisive condition |
 | --- | --- | --- | --- | --- |
-| C01 Equal digest | `INCOMPLETE` | `ACCEPTED` | `supported` | Matching signed digests and action bytes |
+| C01 Equal digest | `INCOMPLETE` | `ACCEPTED` | `supported` | Matching signed action digests in both systems. AIREP also checks the supplied file bytes. |
 | C02 Unequal digests | `FAILURE` | `REJECTED` | `contradicted` | Authorized and executed digests differ |
 | C03 Missing execution | `INCOMPLETE` | `NOT_ESTABLISHED` | `not_established` | No execution in selected scope |
 | C04 Missing issuer | `INCOMPLETE` | `NOT_ESTABLISHED` | `not_established` | Receiver receipt alone |
