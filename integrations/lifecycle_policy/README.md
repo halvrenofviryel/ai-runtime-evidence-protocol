@@ -30,8 +30,8 @@ the target Decision from producer-supplied metadata in a deployed consumer. The
 existing AIREP operator store resolves producers to accepted, active bindings;
 the profile additionally requires the issuer and executor bindings named by
 policy. It compares resolved Ed25519 key bytes, including keys used under aliases.
-Different keys establish key separation only. Identity, trust-domain separation,
-freshness, and real execution or effect need their own evidence or policies.
+Identity, trust-domain separation, and freshness need their own evidence or
+policies.
 
 1. Verify the input and cover the exact policy-selected Decision. The authenticated
    Decision must carry `directive.verb=release` for this profile. Other directives
@@ -69,9 +69,22 @@ python -B -m integrations.lifecycle_policy.consumer \
 Exit 0 is `ACCEPTED`. Exit 1 is an evaluated but unaccepted decision. Exit 2
 is an input or setup error with no verdict, including a policy snapshot digest
 mismatch. Outputs identify the input bytes by length or SHA-256 and expose
-check states and reasons. The CLI accepts bounded regular local files up to
-16 MiB each and refuses a final-component symbolic link. Its input paths are
-operator selected, not a filesystem sandbox for untrusted callers.
+check states and reasons. Read the native reconciliation status from
+`airep_reconciliation.summary.status` and the optional policy verdict from the
+top-level `status`. In the paired study, both C08 and its matching-file control
+report native `INCOMPLETE`. The optional policy reports `REJECTED` for C08
+and `ACCEPTED` for the control.
+
+- A satisfied `checks.action_content_binding` means the supplied file's SHA-256
+  matches both signed action digests. Actual execution and the action's claimed
+  effect require separate evidence.
+- A satisfied `checks.authority_separation` means the issuer and executor
+  records were authenticated with distinct signing keys. Whether independent
+  parties controlled those keys requires separate evidence.
+
+The CLI accepts bounded regular local files up to 16 MiB each and refuses a
+final-component symbolic link. Its input paths are operator selected, not a
+filesystem sandbox for untrusted callers.
 
 The Python entry point `evaluate(records_raw, policy_raw, bindings_raw,
 revocation_raw, action=None)` takes bytes and recomputes native verification.
